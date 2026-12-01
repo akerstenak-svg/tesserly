@@ -45,12 +45,14 @@
   --empty-edge: rgba(60, 45, 30, 0.08);          /* leichte Vertiefung bei leeren Zellen */
 
   /* ---------- Ghost-Vorschau beim Ziehen ----------
-     Gültig/ungültig unterscheiden sich durch das MUSTER (Schraffur),
-     nicht nur durch die Farbe - wichtig bei Rot-Grün-Schwäche. */
-  --ghost-valid-bg: rgba(255, 255, 255, 0.55);
-  --ghost-valid-outline: rgba(59, 51, 44, 0.55);
-  --ghost-invalid-bg: rgba(59, 51, 44, 0.35);
-  --ghost-invalid-stripe: rgba(59, 51, 44, 0.55);
+     ZWEI Signale gleichzeitig:
+     1. Farbe (schnell lesbar): passt = Seladon-Grün, passt nicht = Terrakotta
+     2. Muster (eindeutig auch bei Rot-Grün-Schwäche): passt nicht = Schraffur
+     Die Farbtöne stammen aus der Mosaik-Palette, kein grelles Signalrot/-grün. */
+  --ghost-valid-bg: rgba(69, 124, 96, 0.38);        /* Seladon #457c60 */
+  --ghost-valid-outline: rgba(69, 124, 96, 0.9);
+  --ghost-invalid-bg: rgba(149, 71, 38, 0.32);      /* Terrakotta #954726 */
+  --ghost-invalid-stripe: rgba(149, 71, 38, 0.7);
 
   /* ---------- Game-Over-Overlay ---------- */
   --overlay-veil: rgba(40, 32, 26, 0.72);
@@ -121,9 +123,12 @@
     --shape-color-5: #9e6586; /* Aubergine     L 0.58 */
     --shape-color-6: #5faaaa; /* Patina        L 0.69 */
 
+    /* Brett (Fuge) deutlich heller als Seite UND leere Zellen: so ist die
+       Spielfeldkante klar sichtbar, und die dunklen leeren Zellen geben
+       auch der dunkelsten Farbe (Aubergine) mindestens 4:1 Kontrast. */
     --page-bg: #05080c;
-    --board-bg: #161b20;
-    --cell-empty-bg: #25292f;
+    --board-bg: #33393f;
+    --cell-empty-bg: #101418;
 
     --text: #e8e2d8;
     --text-muted: #8a8f96;
@@ -137,10 +142,10 @@
     --tile-edge-dark: rgba(0, 0, 0, 0.4);
     --empty-edge: rgba(0, 0, 0, 0.35);
 
-    --ghost-valid-bg: rgba(232, 226, 216, 0.4);
-    --ghost-valid-outline: rgba(232, 226, 216, 0.7);
-    --ghost-invalid-bg: rgba(0, 0, 0, 0.45);
-    --ghost-invalid-stripe: rgba(232, 226, 216, 0.28);
+    --ghost-valid-bg: rgba(147, 205, 173, 0.32);      /* Seladon #93cdad */
+    --ghost-valid-outline: rgba(147, 205, 173, 0.9);
+    --ghost-invalid-bg: rgba(235, 149, 115, 0.22);    /* Terrakotta #eb9573 */
+    --ghost-invalid-stripe: rgba(235, 149, 115, 0.6);
 
     --overlay-veil: rgba(3, 5, 8, 0.78);
     --overlay-text: #f1ebe0;
