@@ -26,7 +26,8 @@ export const GridBoard = forwardRef<HTMLDivElement, GridBoardProps>(function Gri
         row.map((cell, colIndex) => (
           <div
             key={`${rowIndex}-${colIndex}`}
-            className="grid-board__cell"
+            // --filled schaltet die Glasur-Optik ein (siehe GridBoard.css)
+            className={`grid-board__cell${cell === null ? '' : ' grid-board__cell--filled'}`}
             style={{ backgroundColor: colorForCell(cell) }}
           />
         )),

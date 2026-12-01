@@ -1,34 +1,148 @@
-/* Zentrale Farb- und Layout-Variablen fürs Spielfeld.
-   Hier ändern, um das Aussehen anzupassen (z.B. Wochenende 3: neue Farben,
-   dickere Ränder, Rundungen) - der Rest der UI muss dafür nicht angefasst werden. */
+/* =====================================================================
+   Tesserly-Theme: "Mosaik / Keramik"
+   Zentrale Stellschraube für ALLE Farben, Größen, Rundungen und Abstände.
+   Komponenten-CSS benutzt nur diese Variablen - wer das Aussehen ändern
+   will, ändert es hier.
+
+   Idee: Jede Zelle ist ein glasierter Mosaikstein ("tessera"), gesetzt in
+   eine Fuge (Fugenmörtel = Spielfeld-Hintergrund).
+   ===================================================================== */
+
 :root {
-  /* Formen-Farben, indiziert nach colorId aus dem Formen-Katalog (src/game/shapes.ts) */
-  --shape-color-1: #ff6b6b;
-  --shape-color-2: #4dabf7;
-  --shape-color-3: #ffd43b;
-  --shape-color-4: #69db7c;
-  --shape-color-5: #da77f2;
-  --shape-color-6: #ff922b;
+  /* ---------- Formen-Farben (Index = colorId aus src/game/shapes.ts) ----------
+     Entworfen im Farbraum OKLCH. L = wahrgenommene Helligkeit (0 = schwarz,
+     1 = weiß). Die 6 Farben liegen auf 6 VERSCHIEDENEN Helligkeitsstufen,
+     damit man sie auch ohne Farbsehen (Farbfehlsichtigkeit) unterscheidet.
+     Reihenfolge von dunkel nach hell: 5, 3, 6, 4, 2, 1.
+     Light Mode: tiefe, satte Töne auf heller Fläche (L 0.32 - 0.60). */
+  --shape-color-1: #a1782c; /* Ocker/Safran - Einzelstein     L 0.60 */
+  --shape-color-2: #457c60; /* Seladon      - Linien          L 0.54 */
+  --shape-color-3: #234077; /* Lapis        - Quadrate        L 0.38 */
+  --shape-color-4: #954726; /* Terrakotta   - L-Formen        L 0.49 */
+  --shape-color-5: #501e3d; /* Aubergine    - T-Form          L 0.32 */
+  --shape-color-6: #0b5c5c; /* Patina       - S/Z-Form        L 0.43 */
 
-  /* Neutrale Farbe für leere Zellen */
-  --cell-empty-bg: #e9ecef;
+  /* ---------- Flächen ---------- */
+  --page-bg: #f4efe7;       /* Seitenhintergrund: heller Kalkputz */
+  --board-bg: #cbc3b9;      /* Spielfeld = Fugenmörtel zwischen den Steinen */
+  --cell-empty-bg: #f1eee9; /* Leere Zelle: matter, unglasierter Stein */
 
-  /* Spielfeld-Layout (GridBoard) */
-  --board-bg: #ced4da;
-  --cell-size: 40px;
-  --cell-gap: 4px;
-  --cell-radius: 6px;
+  /* ---------- Text ---------- */
+  --text: #3b332c;          /* Haupttext (Score-Zahl) */
+  --text-muted: #85796c;    /* Nebentext (Titel, Labels) */
 
-  /* Formen-Vorschau-Layout (ShapeTray) */
-  --tray-cell-size: 16px;
-  --tray-cell-gap: 2px;
-  --tray-cell-radius: 3px;
-  --tray-gap: 20px;
+  /* ---------- Akzent (Buttons) ---------- */
+  --accent: #8f6a24;        /* etwas dunkleres Ocker: Button-Text braucht 4.5:1 Kontrast */
+  --accent-text: #fffaf0;
+
+  /* ---------- Material der Steine ----------
+     Glasur-Glanz oben, etwas dunkler unten, harte Kanten ohne Weichzeichner
+     (Weichzeichner/Blur kostet auf Handys Leistung). */
+  --tile-glaze-top: rgba(255, 255, 255, 0.22);
+  --tile-glaze-bottom: rgba(0, 0, 0, 0.1);
+  --tile-edge-light: rgba(255, 255, 255, 0.28);  /* 1px Lichtkante oben */
+  --tile-edge-dark: rgba(40, 20, 10, 0.32);      /* dunklere Unterkante */
+  --empty-edge: rgba(60, 45, 30, 0.08);          /* leichte Vertiefung bei leeren Zellen */
+
+  /* ---------- Ghost-Vorschau beim Ziehen ----------
+     Gültig/ungültig unterscheiden sich durch das MUSTER (Schraffur),
+     nicht nur durch die Farbe - wichtig bei Rot-Grün-Schwäche. */
+  --ghost-valid-bg: rgba(255, 255, 255, 0.55);
+  --ghost-valid-outline: rgba(59, 51, 44, 0.55);
+  --ghost-invalid-bg: rgba(59, 51, 44, 0.35);
+  --ghost-invalid-stripe: rgba(59, 51, 44, 0.55);
+
+  /* ---------- Game-Over-Overlay ---------- */
+  --overlay-veil: rgba(40, 32, 26, 0.72);
+  --overlay-text: #fbf6ee;
+
+  /* ---------- Schriften (Systemschriften: offline, keine Abhängigkeit) ---------- */
+  --font-display: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+  --font-ui: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  /* ---------- Größen: Spielfeld passt sich der Bildschirmbreite an ----------
+     --board-size = Kantenlänge des ganzen Spielfelds. Es wird das KLEINSTE von:
+       - Bildschirmbreite minus Seitenrand (Handy: Breite voll nutzen)
+       - 440px (Desktop: nicht übergroß)
+       - 58% der Bildschirmhöhe (kurze Displays: Formen-Ablage bleibt sichtbar) */
+  --page-gutter: 16px;
+  --board-size: min(100vw - 2 * var(--page-gutter), 440px, 58svh);
+  --cell-gap: clamp(2px, calc(var(--board-size) * 0.009), 4px); /* Fugenbreite */
+  /* 8 Zellen + 9 Fugen (inkl. Rand) ergeben genau --board-size */
+  --cell-size: calc((var(--board-size) - 9 * var(--cell-gap)) / 8);
+  --cell-radius: calc(var(--cell-size) * 0.09);
+  --board-radius: calc(var(--cell-radius) + var(--cell-gap));
+  --tile-edge-top: 1px;                                         /* Dicke der Lichtkante */
+  --tile-edge-bottom: max(2px, calc(var(--cell-size) * 0.05)); /* Dicke der Unterkante */
+  --ghost-outline-width: 2px;
+  --ghost-stripe: 3px;      /* Breite eines Schraffur-Strichs */
+  --ghost-stripe-gap: 5px;  /* Abstand zwischen den Strichen */
+
+  /* ---------- Formen-Ablage (skaliert mit dem Spielfeld) ---------- */
+  --tray-cell-size: calc(var(--cell-size) * 0.42);
+  --tray-cell-gap: max(1px, calc(var(--cell-gap) * 0.5));
+  --tray-cell-radius: calc(var(--tray-cell-size) * 0.12);
+  --tray-edge-bottom: 2px;
+  /* Fester Platz pro Form: reicht für die größte Form (5 Zellen) */
+  --tray-slot-size: calc(5 * var(--tray-cell-size) + 4 * var(--tray-cell-gap) + 12px);
+
+  /* ---------- Abstände der Seite ---------- */
+  --app-gap: clamp(14px, 3svh, 28px);
+
+  /* ---------- Titel und Score ---------- */
+  --title-size: clamp(18px, 5vw, 24px);
+  --title-tracking: 0.32em;          /* Buchstabenabstand */
+  --swatch-size: 8px;                /* Mini-Mosaiksteine unter dem Titel */
+  --swatch-height: 6px;
+  --swatch-gap: 3px;
+  --swatch-radius: 1px;
+  --label-size: 11px;
+  --label-tracking: 0.2em;
+  --score-size: clamp(30px, 9vw, 40px);
+
+  /* ---------- Game-Over-Overlay und Buttons ---------- */
+  --overlay-title-size: clamp(24px, 7vw, 32px);
+  --overlay-text-size: 18px;
+  --overlay-gap: 12px;
+  --overlay-padding: 24px;
+  --button-text-size: 16px;
+  --button-padding: 12px 28px;
+  --radius-button: 999px;
 }
 
+/* Dark Mode: dieselben 6 Farbtöne in derselben Hell-Reihenfolge, aber
+   heller (L 0.58 - 0.86) - wie leuchtende Glasur auf dunklem Schiefer. */
 @media (prefers-color-scheme: dark) {
   :root {
-    --cell-empty-bg: #343a40;
-    --board-bg: #212529;
+    --shape-color-1: #f5ca7f; /* Ocker/Safran  L 0.86 */
+    --shape-color-2: #93cdad; /* Seladon       L 0.80 */
+    --shape-color-3: #6a8cc9; /* Lapis         L 0.64 */
+    --shape-color-4: #eb9573; /* Terrakotta    L 0.75 */
+    --shape-color-5: #9e6586; /* Aubergine     L 0.58 */
+    --shape-color-6: #5faaaa; /* Patina        L 0.69 */
+
+    --page-bg: #05080c;
+    --board-bg: #161b20;
+    --cell-empty-bg: #25292f;
+
+    --text: #e8e2d8;
+    --text-muted: #8a8f96;
+
+    --accent: #f5ca7f;
+    --accent-text: #2a1f0e;
+
+    --tile-glaze-top: rgba(255, 255, 255, 0.18);
+    --tile-glaze-bottom: rgba(0, 0, 0, 0.14);
+    --tile-edge-light: rgba(255, 255, 255, 0.3);
+    --tile-edge-dark: rgba(0, 0, 0, 0.4);
+    --empty-edge: rgba(0, 0, 0, 0.35);
+
+    --ghost-valid-bg: rgba(232, 226, 216, 0.4);
+    --ghost-valid-outline: rgba(232, 226, 216, 0.7);
+    --ghost-invalid-bg: rgba(0, 0, 0, 0.45);
+    --ghost-invalid-stripe: rgba(232, 226, 216, 0.28);
+
+    --overlay-veil: rgba(3, 5, 8, 0.78);
+    --overlay-text: #f1ebe0;
   }
 }

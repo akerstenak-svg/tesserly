@@ -1,15 +1,90 @@
+/* Seitenlayout: eine Spalte, mittig. Abstände und Farben aus theme.css.
+   env(safe-area-inset-*) hält Abstand zu Notch und Home-Leiste (iPhone). */
 .app {
+  flex: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 24px;
-  padding: 32px 16px;
+  justify-content: center;
+  gap: var(--app-gap);
+  padding:
+    max(var(--app-gap), env(safe-area-inset-top))
+    max(var(--page-gutter), env(safe-area-inset-right))
+    max(var(--app-gap), env(safe-area-inset-bottom))
+    max(var(--page-gutter), env(safe-area-inset-left));
+}
+
+.app__header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--app-gap) * 0.6);
+}
+
+/* Titel: zurückhaltend, Kapitälchen mit weitem Abstand wie eine
+   römische Inschrift. */
+.app__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--title-size);
+  letter-spacing: var(--title-tracking);
+  /* Ausgleich: letter-spacing hängt auch hinter dem letzten Buchstaben an */
+  margin-right: calc(-1 * var(--title-tracking));
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* Kleine Reihe aus 6 Mosaiksteinen unter dem Titel, in den Spielfarben
+   von dunkel nach hell - verbindet Name und Optik. Reines CSS, kein Bild. */
+.app__title::after {
+  /* s = Steinbreite, g = Fuge: Stein n beginnt bei n * (s + g) */
+  --s: var(--swatch-size);
+  --g: var(--swatch-gap);
+  content: '';
+  display: block;
+  width: calc(6 * var(--s) + 5 * var(--g));
+  height: var(--swatch-height);
+  margin: var(--swatch-size) auto 0;
+  border-radius: var(--swatch-radius);
+  background: linear-gradient(
+    to right,
+    var(--shape-color-5) 0 var(--s),
+    transparent 0 calc(var(--s) + var(--g)),
+    var(--shape-color-3) 0 calc(2 * var(--s) + var(--g)),
+    transparent 0 calc(2 * var(--s) + 2 * var(--g)),
+    var(--shape-color-6) 0 calc(3 * var(--s) + 2 * var(--g)),
+    transparent 0 calc(3 * var(--s) + 3 * var(--g)),
+    var(--shape-color-4) 0 calc(4 * var(--s) + 3 * var(--g)),
+    transparent 0 calc(4 * var(--s) + 4 * var(--g)),
+    var(--shape-color-2) 0 calc(5 * var(--s) + 4 * var(--g)),
+    transparent 0 calc(5 * var(--s) + 5 * var(--g)),
+    var(--shape-color-1) 0
+  );
 }
 
 .app__score {
-  font-family: var(--mono);
-  font-size: 20px;
-  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1;
+}
+
+.app__score-label {
+  font-size: var(--label-size);
+  font-weight: 600;
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.app__score-value {
+  margin-top: calc(var(--label-size) * 0.4);
+  font-family: var(--font-display);
+  font-size: var(--score-size);
+  /* Ziffern gleich breit: die Zahl wackelt beim Hochzählen nicht */
+  font-variant-numeric: tabular-nums lining-nums;
+  color: var(--text);
 }
 
 .app__board {

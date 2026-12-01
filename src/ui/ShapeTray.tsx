@@ -66,7 +66,7 @@ function ShapePreview({ shape }: { shape: Shape }) {
           return (
             <div
               key={`${row}-${col}`}
-              className="shape-tray__cell"
+              className={`shape-tray__cell${isFilled ? ' shape-tray__cell--filled' : ''}`}
               style={{ backgroundColor: isFilled ? colorForCell(shape.colorId) : 'transparent' }}
             />
           )

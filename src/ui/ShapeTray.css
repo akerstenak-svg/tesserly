@@ -1,21 +1,30 @@
+/* Formen-Ablage unter dem Spielfeld. Größen kommen aus theme.css und
+   wachsen/schrumpfen mit dem Spielfeld mit. */
 .shape-tray {
   display: flex;
-  gap: var(--tray-gap);
   align-items: center;
-  justify-content: center;
+  justify-content: space-evenly;
+  /* nie breiter als das Spielfeld -> kein horizontales Scrollen */
+  width: var(--board-size);
 }
 
 .shape-tray--disabled {
-  opacity: 0.5;
+  opacity: 0.45;
   pointer-events: none;
 }
 
+/* Jeder Slot hat eine feste, quadratische Größe (Platz für die größte Form).
+   So springt die Ablage nicht, wenn neue Formen kommen, und jede Form hat
+   gleich große Touch-Fläche. Die Form selbst wird darin zentriert. */
 .shape-tray__button {
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--tray-slot-size);
+  height: var(--tray-slot-size);
+  padding: 0;
   background: none;
-  border: 2px solid transparent;
-  border-radius: var(--tray-cell-radius);
-  padding: 6px;
+  border: none;
   cursor: grab;
   /* Verhindert Scrollen/Text-Markieren, während mit dem Finger gezogen wird. */
   touch-action: none;
@@ -24,7 +33,7 @@
 }
 
 .shape-tray__button--dragging {
-  opacity: 0.35;
+  opacity: 0.3;
 }
 
 .shape-tray__shape {
@@ -36,4 +45,17 @@
   width: var(--tray-cell-size);
   height: var(--tray-cell-size);
   border-radius: var(--tray-cell-radius);
+}
+
+/* Gleiche Glasur-Optik wie auf dem Spielfeld, nur kleiner. */
+.shape-tray__cell--filled {
+  background-image: linear-gradient(
+    160deg,
+    var(--tile-glaze-top) 0%,
+    transparent 45%,
+    var(--tile-glaze-bottom) 100%
+  );
+  box-shadow:
+    inset 0 var(--tile-edge-top) 0 var(--tile-edge-light),
+    inset 0 calc(-1 * var(--tray-edge-bottom)) 0 var(--tile-edge-dark);
 }

@@ -1,3 +1,4 @@
+/* Spielfeld: 8x8 Steine in einer Fuge. Alle Werte kommen aus theme.css. */
 .grid-board {
   position: relative;
   display: grid;
@@ -6,14 +7,31 @@
   gap: var(--cell-gap);
   padding: var(--cell-gap);
   background: var(--board-bg);
-  border-radius: var(--cell-radius);
+  border-radius: var(--board-radius);
   width: fit-content;
 }
 
+/* Leere Zelle: matter Stein, oben minimal vertieft. */
 .grid-board__cell {
   width: var(--cell-size);
   height: var(--cell-size);
   border-radius: var(--cell-radius);
+  box-shadow: inset 0 var(--tile-edge-top) 0 var(--empty-edge);
+}
+
+/* Gefüllte Zelle: glasierter Stein. Die Grundfarbe kommt per style-Attribut
+   (colorForCell), darüber legen wir Glasur-Verlauf und harte Kanten.
+   Nur Verläufe und Schatten OHNE Blur - das ist auf Handys günstig. */
+.grid-board__cell--filled {
+  background-image: linear-gradient(
+    160deg,
+    var(--tile-glaze-top) 0%,
+    transparent 45%,
+    var(--tile-glaze-bottom) 100%
+  );
+  box-shadow:
+    inset 0 var(--tile-edge-top) 0 var(--tile-edge-light),
+    inset 0 calc(-1 * var(--tile-edge-bottom)) 0 var(--tile-edge-dark);
 }
 
 /* Eigenes Mini-Grid, exakt über dem Haupt-Grid positioniert (gleiche
@@ -36,10 +54,19 @@
   border-radius: var(--cell-radius);
 }
 
+/* Passt: helle, glatte Fläche mit Kontur. */
 .grid-board__ghost-cell--valid {
-  background-color: rgba(64, 192, 87, 0.6);
+  background-color: var(--ghost-valid-bg);
+  box-shadow: inset 0 0 0 var(--ghost-outline-width) var(--ghost-valid-outline);
 }
 
+/* Passt nicht: dunkle Fläche mit diagonaler Schraffur - erkennbar am
+   Muster, auch ohne Farben unterscheiden zu können. */
 .grid-board__ghost-cell--invalid {
-  background-color: rgba(255, 77, 79, 0.6);
+  background-color: var(--ghost-invalid-bg);
+  background-image: repeating-linear-gradient(
+    45deg,
+    var(--ghost-invalid-stripe) 0 var(--ghost-stripe),
+    transparent 0 calc(var(--ghost-stripe) + var(--ghost-stripe-gap))
+  );
 }

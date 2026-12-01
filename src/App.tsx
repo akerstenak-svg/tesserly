@@ -178,8 +178,14 @@ function App() {
 
   return (
     <main className="app">
-      <h1>Tesserly</h1>
-      <p className="app__score">Score: {gameState.score}</p>
+      <header className="app__header">
+        <h1 className="app__title">Tesserly</h1>
+        {/* Label und Zahl getrennt, damit sie unterschiedlich gestaltet werden können */}
+        <p className="app__score">
+          <span className="app__score-label">Score</span>
+          <span className="app__score-value">{gameState.score}</span>
+        </p>
+      </header>
       <div className="app__board">
         <GridBoard ref={gridRef} grid={gameState.grid} ghost={ghost} />
         {gameState.isGameOver && <GameOverOverlay score={gameState.score} onNewGame={handleNewGame} />}
