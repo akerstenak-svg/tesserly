@@ -9,7 +9,12 @@ Bundle-ID: com.tesserlygame.app
 
 ## Stack
 
-Vite, React, TypeScript, Vitest, Zustand, Framer Motion, Howler.js, später Capacitor.
+Vite, React, TypeScript, Vitest, Zustand, später Capacitor.
+
+- Framer Motion ist NICHT installiert und wird vorerst nicht verwendet.
+  Animationen laufen über CSS und die Web Animations API — das ist für ein
+  Grid-Puzzle ausreichend und spart eine Abhängigkeit auf Mobile.
+- Howler.js ist noch nicht installiert, wird aber für Sound gebraucht.
 
 ## Architektur-Regeln (immer einhalten)
 
@@ -56,3 +61,24 @@ Vite, React, TypeScript, Vitest, Zustand, Framer Motion, Howler.js, später Capa
      leicht änderbarer Parameter (Balancing-Konstante).
   2. Combo-/Streak-System als Skill-Ceiling: Könner bauen bewusst
      Mehrfach-Linien-Situationen für hohe Multiplikatoren.
+
+## Rechtliche Leitplanken: eigenständige Ausdrucksform
+
+Die Spielmechanik (Grid, Formen, Linien räumen, Combo-Scoring) ist
+urheberrechtlich frei und darf dem Genre entsprechen. Die konkrete
+Ausdrucksform muss dagegen eigenständig sein — das ist Pflicht, nicht Kür:
+
+- Farbpalette, Steingrafik und Texturen: bewusst gestaltet, NICHT die
+  Standardpaletten von Bibliotheken (Open Color, Tailwind-Defaults o.ä.) und
+  NICHT an Block Blast, Woodoku, Blockudoku oder 1010! angelehnt.
+- Sounds und Musik: ausschließlich eigene oder frei lizenzierte Assets.
+- Animationen: eigene Räum-, Combo- und Übergangsanimationen. Die spezifische
+  Explosionsanimation von Block Blast darf nicht nachgebaut werden.
+- UI-Layout: Anordnung von Score, Spielfeld, Formenablage und Menüs bewusst
+  eigenständig; der Gesamteindruck darf nicht als Reskin eines Wettbewerbers
+  lesbar sein.
+- Store-Metadaten: keine fremden Markennamen in Titel, Untertitel, Keywords
+  oder Beschreibung. Der Gattungsbegriff "Block Puzzle" ist frei verwendbar.
+
+Grund: Das reale Risiko ist nicht die Klage, sondern die Store-Ablehnung nach
+Apple Guideline 4.1 (Copycats) und 4.3 (Spam).
