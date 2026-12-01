@@ -9,8 +9,13 @@ Bundle-ID: com.tesserlygame.app
 
 ## Stack
 
-Vite, React, TypeScript, Vitest, Zustand, später Capacitor.
+Vite, React, TypeScript, Vitest, später Capacitor.
 
+- Zustand ist NICHT installiert. Der gesamte Spielzustand liegt als ein
+  GameState-Objekt in useState, gespeist von den reinen Funktionen in
+  `src/game/`. Eine State-Bibliothek löst hier derzeit kein Problem und wird
+  erst erwogen, wenn der Zustand in WE4 (Settings, Highscore, Streak, Daily
+  Challenge) tatsächlich unübersichtlich wird.
 - Framer Motion ist NICHT installiert und wird vorerst nicht verwendet.
   Animationen laufen über CSS und die Web Animations API — das ist für ein
   Grid-Puzzle ausreichend und spart eine Abhängigkeit auf Mobile.
